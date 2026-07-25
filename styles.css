@@ -1,0 +1,549 @@
+:root {
+  --ink: #f3fffb;
+  --ink-dim: rgba(243, 255, 251, 0.7);
+  --deep: #0c1f1c;
+  --panel: rgba(255, 255, 255, 0.06);
+  --mint: #4dffc1;
+  --mint-core: rgba(48, 210, 155, 0.28);
+  --mint-glow: rgba(77, 255, 193, 0.2);
+  --berry: #ff6b9a;
+  --berry-core: rgba(255, 90, 145, 0.28);
+  --berry-glow: rgba(255, 107, 154, 0.2);
+  --lemon: #ffe14a;
+  --lemon-core: rgba(255, 210, 50, 0.28);
+  --lemon-glow: rgba(255, 225, 74, 0.18);
+  --sky: #62d6ff;
+  --sky-core: rgba(70, 190, 245, 0.26);
+  --sky-glow: rgba(98, 214, 255, 0.2);
+  --glass-core: rgba(220, 255, 245, 0.1);
+  --glass-glow: rgba(200, 255, 240, 0.12);
+  --font: "Nunito", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--deep);
+  overflow-x: hidden;
+}
+
+.slime-defs {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+}
+
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 15%, rgba(77, 255, 193, 0.18), transparent 55%),
+    radial-gradient(ellipse 60% 45% at 85% 20%, rgba(255, 107, 154, 0.14), transparent 50%),
+    radial-gradient(ellipse 50% 40% at 50% 90%, rgba(98, 214, 255, 0.1), transparent 55%),
+    linear-gradient(165deg, #102925 0%, #0a1816 50%, #0d1a22 100%);
+}
+
+.page {
+  width: min(920px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2.75rem 0 4.5rem;
+}
+
+.hero {
+  margin-bottom: 2rem;
+}
+
+.hero h1 {
+  margin: 0.9rem 0 0.7rem;
+  font-size: clamp(2rem, 5vw, 3.1rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+  max-width: 14ch;
+}
+
+.lede {
+  margin: 0;
+  max-width: 42ch;
+  color: var(--ink-dim);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+.panel {
+  margin-bottom: 1.15rem;
+  padding: 1.15rem 1.2rem 1.3rem;
+  border-radius: 28px;
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.panel h2 {
+  margin: 0 0 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.row,
+.fields {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+  align-items: flex-start;
+}
+
+/* —— Slime shell —— */
+.slime {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  padding: 0;
+  margin: 0;
+  background: transparent;
+  color: #06241c;
+  font: inherit;
+  font-weight: 800;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+}
+
+.slime:active,
+.slime.is-stretching {
+  cursor: grabbing;
+}
+
+.slime-goo {
+  position: absolute;
+  inset: 0;
+  /* Gooey merge only while stretching — keeps idle controls crisp + shiny */
+  filter: none;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.slime.is-stretching .slime-goo {
+  filter: url(#goo);
+  opacity: var(--goo-opacity, 0.5);
+}
+
+/* Sharp specular — SVG copies stretch geometry (outside goo filter) */
+.slime-shine {
+  position: absolute;
+  overflow: visible;
+  pointer-events: none;
+  z-index: 1;
+  opacity: 0;
+}
+
+.slime.is-stretching .slime-shine {
+  /* Clearly brighter than the translucent goo body */
+  opacity: min(1, calc(var(--goo-opacity, 0.5) + 0.4));
+}
+
+.slime-bulk {
+  position: absolute;
+  display: block;
+  border-radius: 999px;
+  will-change: transform;
+  inset: 0;
+  backdrop-filter: blur(12px) saturate(1.25);
+  -webkit-backdrop-filter: blur(12px) saturate(1.25);
+  box-shadow:
+    inset 0 1.5px 0 rgba(255, 255, 255, 0.7),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -16px 28px rgba(0, 20, 16, 0.18),
+    inset 0 12px 20px rgba(255, 255, 255, 0.08),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.22),
+    0 10px 28px rgba(0, 0, 0, 0.16),
+    0 0 28px var(--tone-glow, transparent);
+}
+
+/* Primary specular highlight */
+.slime-bulk::before {
+  content: "";
+  position: absolute;
+  left: 12%;
+  right: 20%;
+  top: 5%;
+  height: 32%;
+  border-radius: 999px;
+  background:
+    linear-gradient(
+      185deg,
+      rgba(255, 255, 255, 0.92) 0%,
+      rgba(255, 255, 255, 0.35) 42%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  opacity: 0.78;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+
+/* Lower rim / refracted light */
+.slime-bulk::after {
+  content: "";
+  position: absolute;
+  left: 14%;
+  right: 14%;
+  bottom: 7%;
+  height: 26%;
+  border-radius: 999px;
+  background:
+    linear-gradient(
+      0deg,
+      rgba(255, 255, 255, 0.28) 0%,
+      rgba(255, 255, 255, 0.06) 45%,
+      transparent 100%
+    );
+  opacity: 0.65;
+  pointer-events: none;
+  mix-blend-mode: soft-light;
+}
+
+.slime-tendril {
+  position: absolute;
+  display: block;
+  border-radius: 999px;
+  will-change: transform;
+  pointer-events: none;
+  opacity: 0;
+  width: 42%;
+  height: 42%;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%) scale(0.35);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.55),
+    inset 0 -8px 14px rgba(0, 20, 16, 0.14),
+    inset 0 0 0 1px rgba(255, 255, 255, 0.18),
+    0 4px 14px rgba(0, 0, 0, 0.12);
+}
+
+/* Concave metaball neck (SVG path) — skinny middle, thick toward ends */
+.slime-bridge {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  opacity: 0;
+  z-index: 0;
+}
+
+.slime-bridge path {
+  stroke: none;
+}
+
+.slime.is-stretching .slime-tendril,
+.slime.is-stretching .slime-bridge {
+  opacity: 1;
+}
+
+.slime-label {
+  position: relative;
+  z-index: 2;
+  pointer-events: none;
+  text-shadow: 0 1px 0 rgba(255, 255, 255, 0.25);
+}
+
+/* tones — translucent gel with specular + depth */
+.tone-mint {
+  --tone-glow: var(--mint-glow);
+}
+
+.tone-mint .slime-bulk,
+.tone-mint .slime-tendril {
+  background:
+    radial-gradient(ellipse 55% 45% at 28% 22%, rgba(255, 255, 255, 0.55), transparent 55%),
+    radial-gradient(ellipse 70% 60% at 70% 85%, rgba(10, 90, 70, 0.22), transparent 60%),
+    linear-gradient(
+      155deg,
+      rgba(200, 255, 235, 0.42) 0%,
+      var(--mint-core) 42%,
+      rgba(18, 130, 100, 0.32) 100%
+    );
+}
+
+.tone-mint .slime-bridge path {
+  fill: rgba(77, 255, 193, 0.38);
+}
+
+.tone-berry {
+  --tone-glow: var(--berry-glow);
+}
+
+.tone-berry .slime-bulk,
+.tone-berry .slime-tendril {
+  background:
+    radial-gradient(ellipse 55% 45% at 28% 22%, rgba(255, 255, 255, 0.5), transparent 55%),
+    radial-gradient(ellipse 70% 60% at 70% 85%, rgba(120, 20, 60, 0.22), transparent 60%),
+    linear-gradient(
+      155deg,
+      rgba(255, 210, 225, 0.4) 0%,
+      var(--berry-core) 42%,
+      rgba(180, 40, 95, 0.32) 100%
+    );
+}
+
+.tone-berry .slime-bridge path {
+  fill: rgba(255, 107, 154, 0.38);
+}
+
+.tone-lemon {
+  --tone-glow: var(--lemon-glow);
+}
+
+.tone-lemon .slime-bulk,
+.tone-lemon .slime-tendril {
+  background:
+    radial-gradient(ellipse 55% 45% at 28% 22%, rgba(255, 255, 255, 0.58), transparent 55%),
+    radial-gradient(ellipse 70% 60% at 70% 85%, rgba(140, 100, 10, 0.2), transparent 60%),
+    linear-gradient(
+      155deg,
+      rgba(255, 248, 200, 0.45) 0%,
+      var(--lemon-core) 42%,
+      rgba(190, 145, 20, 0.3) 100%
+    );
+}
+
+.tone-lemon .slime-bridge path {
+  fill: rgba(255, 225, 74, 0.4);
+}
+
+.tone-sky {
+  --tone-glow: var(--sky-glow);
+}
+
+.tone-sky .slime-bulk,
+.tone-sky .slime-tendril {
+  background:
+    radial-gradient(ellipse 55% 45% at 28% 22%, rgba(255, 255, 255, 0.52), transparent 55%),
+    radial-gradient(ellipse 70% 60% at 70% 85%, rgba(15, 80, 120, 0.22), transparent 60%),
+    linear-gradient(
+      155deg,
+      rgba(210, 240, 255, 0.4) 0%,
+      var(--sky-core) 42%,
+      rgba(25, 120, 175, 0.3) 100%
+    );
+}
+
+.tone-sky .slime-bridge path {
+  fill: rgba(98, 214, 255, 0.38);
+}
+
+.tone-glass {
+  --tone-glow: var(--glass-glow);
+  color: var(--ink);
+}
+
+.tone-glass .slime-bulk,
+.tone-glass .slime-tendril {
+  background:
+    radial-gradient(ellipse 55% 45% at 28% 18%, rgba(255, 255, 255, 0.4), transparent 55%),
+    radial-gradient(ellipse 70% 60% at 65% 90%, rgba(40, 80, 75, 0.16), transparent 60%),
+    linear-gradient(
+      160deg,
+      rgba(255, 255, 255, 0.22) 0%,
+      var(--glass-core) 48%,
+      rgba(100, 160, 150, 0.14) 100%
+    );
+}
+
+.tone-glass .slime-bridge path {
+  fill: rgba(220, 255, 245, 0.22);
+}
+
+/* sizes */
+.slime-pill {
+  height: 2.35rem;
+  padding: 0 1.05rem;
+  min-width: 5.5rem;
+}
+
+.slime-btn {
+  height: 3.15rem;
+  padding: 0 1.45rem;
+  min-width: 6.5rem;
+  font-size: 1.05rem;
+}
+
+.slime-icon {
+  width: 3.6rem;
+  height: 3.6rem;
+  font-size: 1.35rem;
+}
+
+.slime-icon .slime-bulk,
+.slime-icon .slime-tendril {
+  border-radius: 28px;
+}
+
+.slime-field {
+  flex: 1 1 220px;
+  min-height: 4.4rem;
+  padding: 0.75rem 1rem 0.85rem;
+  cursor: text;
+  display: block;
+  color: var(--ink);
+}
+
+.slime-field-wide {
+  flex: 1 1 100%;
+  min-height: 6.5rem;
+}
+
+.slime-field .slime-bulk,
+.slime-field .slime-tendril {
+  border-radius: 22px;
+}
+
+.slime-field-ui {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  pointer-events: auto;
+}
+
+.field-name {
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--ink-dim);
+}
+
+.slime-field input,
+.slime-field textarea {
+  width: 100%;
+  border: 0;
+  outline: 0;
+  background: transparent;
+  color: var(--ink);
+  font: inherit;
+  font-weight: 600;
+  font-size: 1.02rem;
+  resize: none;
+  touch-action: auto;
+}
+
+.slime-field input::placeholder,
+.slime-field textarea::placeholder {
+  color: rgba(243, 255, 251, 0.35);
+}
+
+.slime-card {
+  flex: 1 1 200px;
+  min-height: 9.5rem;
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  padding: 1rem;
+}
+
+.tune-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+  margin-top: 1rem;
+}
+
+.tune-control {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: var(--ink-dim);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.tune-control input {
+  width: 5.5rem;
+  border: 0;
+  outline: 0;
+  border-radius: 10px;
+  padding: 0.45rem 0.6rem;
+  background: rgba(6, 36, 28, 0.35);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-align: right;
+}
+
+.tune-control--slider {
+  align-items: center;
+}
+
+.tune-slider {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-end;
+}
+
+.tune-slider input[type="range"] {
+  flex: 1;
+  min-width: 5rem;
+  max-width: 12rem;
+  width: auto;
+  padding: 0;
+  background: transparent;
+  accent-color: #5fd4a8;
+  cursor: pointer;
+}
+
+.tune-slider input[type="number"] {
+  width: 4.25rem;
+  flex: 0 0 auto;
+}
+
+.slime-card .slime-bulk,
+.slime-card .slime-tendril {
+  border-radius: 28px;
+}
+
+.card-caption {
+  font-size: 0.95rem;
+  color: #06241c;
+}
+
+@media (max-width: 600px) {
+  .page {
+    width: min(920px, calc(100% - 1.25rem));
+  }
+
+  .slime-btn {
+    flex: 1 1 auto;
+  }
+}

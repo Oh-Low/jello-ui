@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slime UI</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Gooey / metaball filter: blurs then thresholds alpha so overlapping blobs merge -->
+    <svg class="slime-defs" aria-hidden="true" width="0" height="0">
+      <defs>
+        <filter id="goo" x="-100%" y="-100%" width="300%" height="300%" color-interpolation-filters="sRGB">
+          <feGaussianBlur in="SourceGraphic" stdDeviation="9" result="blur" />
+          <!-- Hard alpha threshold so overlapping pieces merge.
+               Stretch translucency is controlled by --goo-opacity in CSS. -->
+          <feColorMatrix
+            in="blur"
+            type="matrix"
+            values="
+              1 0 0 0 0
+              0 1 0 0 0
+              0 0 1 0 0
+              0 0 0 70 -16"
+          />
+        </filter>
+      </defs>
+    </svg>
+
+    <div class="bg" aria-hidden="true"></div>
+
+    <main class="page">
+      <header class="hero">
+        <div class="slime slime-pill tone-mint" data-slime data-role="badge">
+          <span class="slime-goo">
+            <span class="slime-bulk"></span>
+            <span class="slime-tendril"></span>
+          </span>
+          <span class="slime-label">Slime UI</span>
+        </div>
+        <h1>Translucent. Shiny. A little alive.</h1>
+        <p class="lede">
+          Move near a control and it warps away from your cursor.
+          Grab and drag — the bulk stays put while a slime tendril stretches out.
+          <a href="lab.html" style="color: var(--mint); font-weight: 700">Open the lab →</a>
+        </p>
+      </header>
+
+      <section class="panel">
+        <h2>Buttons</h2>
+        <div class="row">
+          <button class="slime slime-btn tone-mint" data-slime type="button">
+            <span class="slime-goo">
+              <span class="slime-bulk"></span>
+              <span class="slime-tendril"></span>
+            </span>
+            <span class="slime-label">Save</span>
+          </button>
+          <button class="slime slime-btn tone-berry" data-slime type="button">
+            <span class="slime-goo">
+              <span class="slime-bulk"></span>
+              <span class="slime-tendril"></span>
+            </span>
+            <span class="slime-label">Cancel</span>
+          </button>
+          <button class="slime slime-btn tone-lemon" data-slime type="button">
+            <span class="slime-goo">
+              <span class="slime-bulk"></span>
+              <span class="slime-tendril"></span>
+            </span>
+            <span class="slime-label">Continue</span>
+          </button>
+          <button class="slime slime-btn tone-sky" data-slime type="button">
+            <span class="slime-goo">
+              <span class="slime-bulk"></span>
+              <span class="slime-tendril"></span>
+            </span>
+            <span class="slime-label">Share</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Fields</h2>
+        <div class="fields">
+          <label class="slime slime-field tone-glass" data-slime>
+            <span class="slime-goo">
+              <span class="slime-bulk"></span>
+              <span class="slime-tendril"></span>
+            </span>
+            <span class="slime-field-ui">
+              <span class="field-name">Name</span>
+              <input type="text" placeholder="Something soft…" autocomplete="off" />
+            </span>
+          </label>
+          <label class="slime slime-field tone-glass" data-slime>
+            <span class="slime-goo">
+              <span class="slime-bulk"></span>
+              <span class="slime-tendril"></span>
+            </span>
+            <span class="slime-field-ui">
+              <span class="field-name">Email</span>
+              <input type="email" placeholder="you@slime.mail" autocomplete="off" />
+            </span>
+          </label>
+          <label class="slime slime-field slime-field-wide tone-glass" data-slime>
+            <span class="slime-goo">
+              <span class="slime-bulk"></span>
+              <span class="slime-tendril"></span>
+            </span>
+            <span class="slime-field-ui">
+              <span class="field-name">Note</span>
+              <textarea rows="3" placeholder="Write in the goo…"></textarea>
+            </span>
+          </label>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Icons</h2>
+        <div class="row">
+          <button class="slime slime-icon tone-sky" data-slime type="button" aria-label="Heart">
+            <span class="slime-goo">
+              <span class="slime-bulk"></span>
+              <span class="slime-tendril"></span>
+            </span>
+            <span class="slime-label" aria-hidden="true">♥</span>
+          </button>
+          <button class="slime slime-icon tone-lemon" data-slime type="button" aria-label="Star">
+            <span class="slime-goo">
+              <span class="slime-bulk"></span>
+              <span class="slime-tendril"></span>
+            </span>
+            <span class="slime-label" aria-hidden="true">★</span>
+          </button>
+          <button class="slime slime-icon tone-berry" data-slime type="button" aria-label="Bell">
+            <span class="slime-goo">
+              <span class="slime-bulk"></span>
+              <span class="slime-tendril"></span>
+            </span>
+            <span class="slime-label" aria-hidden="true">🔔</span>
+          </button>
+          <button class="slime slime-icon tone-mint" data-slime type="button" aria-label="Spark">
+            <span class="slime-goo">
+              <span class="slime-bulk"></span>
+              <span class="slime-tendril"></span>
+            </span>
+            <span class="slime-label" aria-hidden="true">✦</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="panel">
+        <h2>Blobs</h2>
+        <div class="row blobs">
+          <figure class="slime slime-card tone-mint" data-slime>
+            <span class="slime-goo">
+              <span class="slime-bulk"></span>
+              <span class="slime-tendril"></span>
+            </span>
+            <span class="slime-label card-caption">Mint puddle</span>
+          </figure>
+          <figure class="slime slime-card tone-berry" data-slime>
+            <span class="slime-goo">
+              <span class="slime-bulk"></span>
+              <span class="slime-tendril"></span>
+            </span>
+            <span class="slime-label card-caption">Berry drip</span>
+          </figure>
+          <figure class="slime slime-card tone-lemon" data-slime>
+            <span class="slime-goo">
+              <span class="slime-bulk"></span>
+              <span class="slime-tendril"></span>
+            </span>
+            <span class="slime-label card-caption">Lemon gel</span>
+          </figure>
+        </div>
+        <div class="tune-stack">
+          <label class="tune-control">
+            <span>Origin diminish</span>
+            <input
+              id="origin-diminish"
+              type="number"
+              min="0"
+              max="1"
+              step="0.05"
+              value="0.25"
+              inputmode="decimal"
+            />
+          </label>
+          <label class="tune-control">
+            <span>Bridge skinny</span>
+            <input
+              id="bridge-skinny"
+              type="number"
+              min="0"
+              max="1"
+              step="0.05"
+              value="0.75"
+              inputmode="decimal"
+            />
+          </label>
+          <label class="tune-control tune-control--slider">
+            <span>Bridge wiggle</span>
+            <span class="tune-slider">
+              <input
+                id="bridge-wiggle"
+                type="range"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0.1"
+              />
+              <input
+                id="bridge-wiggle-num"
+                type="number"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0.1"
+                inputmode="decimal"
+              />
+            </span>
+          </label>
+          <label class="tune-control tune-control--slider">
+            <span>Goo opacity</span>
+            <span class="tune-slider">
+              <input
+                id="goo-opacity"
+                type="range"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0.5"
+              />
+              <input
+                id="goo-opacity-num"
+                type="number"
+                min="0"
+                max="1"
+                step="0.01"
+                value="0.5"
+                inputmode="decimal"
+              />
+            </span>
+          </label>
+        </div>
+      </section>
+    </main>
+
+    <script src="slime.js"></script>
+  </body>
+</html>

@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slime Lab (kept)</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="lab-keep.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+
+    <main class="page">
+      <header class="hero">
+        <p class="crumb">
+          <a href="index.html">← Main demo</a>
+          ·
+          <a href="lab.html">Active lab</a>
+        </p>
+        <h1>Slime Lab (kept)</h1>
+        <p class="lede">
+          Preserved snapshot of the skeletal soft-object lab. Same as the active
+          lab at the time this was saved — held for reference, not for shipping.
+        </p>
+      </header>
+
+      <section class="panel">
+        <h2>Playground</h2>
+        <div class="stage" id="stage">
+          <canvas id="gel" aria-label="Draggable slime gel"></canvas>
+          <p class="hint">Drag the mint gel</p>
+        </div>
+        <label class="tune">
+          <span>Connect stretch</span>
+          <span class="tune-row">
+            <input
+              id="connect-stretch"
+              type="range"
+              min="0"
+              max="100"
+              step="0.5"
+              value="85"
+            />
+            <input
+              id="connect-stretch-num"
+              type="number"
+              min="0"
+              max="100"
+              step="0.5"
+              value="85"
+              inputmode="decimal"
+            />
+          </span>
+        </label>
+        <label class="tune">
+          <span>Neck fat</span>
+          <span class="tune-row">
+            <input
+              id="neck-fat"
+              type="range"
+              min="0"
+              max="10000"
+              step="1"
+              value="2000"
+            />
+            <input
+              id="neck-fat-num"
+              type="number"
+              min="0"
+              max="10000"
+              step="1"
+              value="2000"
+              inputmode="decimal"
+            />
+          </span>
+        </label>
+        <label class="tune tune--toggle">
+          <span>Shader lighting</span>
+          <input id="lighting-toggle" type="checkbox" checked />
+        </label>
+        <p class="tune-note">
+          <strong>Connect stretch</strong> = break distance as a multiple of
+          blob radius
+          (<span id="stretch-readout">Break ≈ 60× blob radius</span>). The neck
+          is a line-segment soft object, so bridge length is the skeleton itself
+          until it snaps.
+          <strong>Neck fat</strong> sets the pinched mid-waist thickness (ends
+          flare toward the blobs). Turn off lighting to judge the silhouette.
+        </p>
+      </section>
+    </main>
+
+    <script src="lab-keep.js"></script>
+  </body>
+</html>

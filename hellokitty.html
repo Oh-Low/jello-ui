@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hello Kitty — gel-button demo</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bagelika:wght@400;700&family=Shrikhand&display=swap"
+      rel="stylesheet"
+    />
+    <!--
+      Library CSS first, then page styles.
+      gel-button.css defines .gel-btn hosts, .gel-layer (WebGL), .gel-label-layer.
+      Your page CSS can override label color, drop-shadows, z-index, etc.
+    -->
+    <link rel="stylesheet" href="gel-button.css?v=8" />
+    <link rel="stylesheet" href="page-transition.css?v=1" />
+    <link rel="stylesheet" href="hellokitty.css?v=11" />
+    <link rel="prefetch" href="demos.html" />
+  </head>
+  <body>
+    <!--
+      Unofficial fan tribute — not affiliated with Sanrio.
+      This page doubles as a product demo of gel-button.js:
+      stretch a gel to navigate. Walk through hellokitty.js for the API tour.
+    -->
+    <p class="fan-note">Unofficial fan tribute · not affiliated with Sanrio</p>
+
+    <!-- ============================================================
+         HERO
+         Brand + one gel. The host is a real <button>; goo is drawn on
+         the shared overlay created by the first slimeButton() call.
+         Leave empty space around the host — the tip can leave the box.
+         ============================================================ -->
+    <header class="hero" id="top">
+      <div class="hero-visual" aria-hidden="true">
+        <img src="assets/hk-hero.png" alt="" />
+      </div>
+
+      <div class="hero-copy">
+        <h1 class="brand">Hello Kitty</h1>
+        <p class="tagline">Soft, sweet, and forever smiling.</p>
+        <p class="nav-hint">
+          Pull <strong>up</strong> to navigate · pull <strong>left</strong> for use-case demos.
+          <a class="nav-hint__docs" href="demos.html" data-jello-swipe="to-demos">Demos</a>
+          ·
+          <a class="nav-hint__docs" href="gel-button.md">API</a>
+          ·
+          <a class="nav-hint__docs" href="lab.html">Lab</a>
+        </p>
+      </div>
+
+      <!--
+        Host pattern (enhance mode):
+          class="gel-btn"              required hit-target styles
+          class="gel-btn--circle"      optional size token before JS runs (FOUC)
+          .gel-btn__label              idle text; with labelAboveGel it floats above goo
+        hellokitty.js calls: slimeButton(thisButton, { shape, triggers, ... })
+      -->
+      <nav class="gel-nav" id="gel-nav" aria-label="Primary">
+        <button
+          type="button"
+          class="gel-btn gel-btn--circle"
+          id="nav-main"
+          aria-label="Go"
+        >
+          <span class="gel-btn__label">Go</span>
+        </button>
+      </nav>
+    </header>
+
+    <main>
+      <!-- ============================================================
+           SECTIONS
+           Same slimeButton API; different `shape` on each host.
+           Each gel’s triggers are built from its page id (up = later,
+           down = earlier). See navTriggersFrom() in hellokitty.js.
+           ============================================================ -->
+
+      <section class="section" id="story">
+        <div class="section-copy">
+          <p class="section-kicker">Since 1974</p>
+          <h2>A little friend with a big heart</h2>
+          <p>
+            Born in London (so the story goes), Hello Kitty is a quiet companion
+            who listens more than she speaks. This page is a small fan love letter
+            to the bow, the whiskers, and the joy of keeping things cute.
+          </p>
+          <p class="section-hint">Gel shape: <code>rect</code> · pull up or down</p>
+        </div>
+        <div class="section-gel">
+          <button
+            type="button"
+            class="gel-btn gel-btn--rect"
+            id="home-story"
+            aria-label="Go"
+          >
+            <span class="gel-btn__label">Go</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="section section--alt" id="friends">
+        <div class="section-copy">
+          <p class="section-kicker">The crew</p>
+          <h2>Friends who stick together</h2>
+          <ul class="friend-list">
+            <li>
+              <strong>Dear Daniel</strong>
+              <span>Boyfriend in a matching red bow</span>
+            </li>
+            <li>
+              <strong>My Melody</strong>
+              <span>Hooded bunny with endless kindness</span>
+            </li>
+            <li>
+              <strong>Keroppi</strong>
+              <span>Energetic frog from Donut Pond</span>
+            </li>
+            <li>
+              <strong>Pompompurin</strong>
+              <span>Golden retriever who loves pudding naps</span>
+            </li>
+          </ul>
+          <p class="section-hint">Gel shape: <code>triangle</code> · pull up or down</p>
+        </div>
+        <div class="section-gel">
+          <button
+            type="button"
+            class="gel-btn gel-btn--triangle"
+            id="home-friends"
+            aria-label="Go"
+          >
+            <span class="gel-btn__label">Go</span>
+          </button>
+        </div>
+      </section>
+
+      <section class="section" id="bows">
+        <div class="section-copy">
+          <p class="section-kicker">Style notes</p>
+          <h2>Bows, dots, and candy pink</h2>
+          <p>
+            Classic look: white fur, black eyes, yellow nose, and that iconic red
+            bow perched on the left ear. Fan favorite palette runs blush pink,
+            cherry red, and clean white — sunny, never gloomy.
+          </p>
+          <p class="section-hint">Gel shape: <code>circle</code> · pull down toward Home</p>
+        </div>
+        <div class="section-gel">
+          <button
+            type="button"
+            class="gel-btn gel-btn--circle"
+            id="home-bows"
+            aria-label="Go"
+          >
+            <span class="gel-btn__label">Go</span>
+          </button>
+        </div>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>
+        Demo of
+        <a href="gel-button.md">gel-button.js</a>
+        ·
+        <a href="demos.html" data-jello-swipe="to-demos">use-case demos</a>
+        ·
+        <a href="lab.html">Slime Lab</a>
+        ·
+        <a href="hellokitty.js">hellokitty.js</a>
+      </p>
+    </footer>
+
+    <!-- Library first, then the demo script (order matters). -->
+    <script src="page-transition.js?v=2"></script>
+    <script src="gel-button.js?v=8"></script>
+    <script src="hellokitty.js?v=11"></script>
+  </body>
+</html>

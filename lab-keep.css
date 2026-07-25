@@ -1,0 +1,198 @@
+:root {
+  --ink: #f3fffb;
+  --ink-dim: rgba(243, 255, 251, 0.7);
+  --deep: #0c1f1c;
+  --panel: rgba(255, 255, 255, 0.06);
+  --mint: #4dffc1;
+  --font: "Nunito", system-ui, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--font);
+  color: var(--ink);
+  background: var(--deep);
+  overflow-x: hidden;
+}
+
+.bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 70% 50% at 20% 15%, rgba(77, 255, 193, 0.16), transparent 55%),
+    radial-gradient(ellipse 50% 40% at 80% 80%, rgba(98, 214, 255, 0.1), transparent 55%),
+    linear-gradient(165deg, #102925 0%, #0a1816 50%, #0d1a22 100%);
+}
+
+.page {
+  width: min(920px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 2.75rem 0 4.5rem;
+}
+
+.crumb {
+  margin: 0 0 0.75rem;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.crumb a {
+  color: var(--mint);
+  text-decoration: none;
+}
+
+.crumb a:hover {
+  text-decoration: underline;
+}
+
+.hero h1 {
+  margin: 0 0 0.7rem;
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  line-height: 1.08;
+}
+
+.lede {
+  margin: 0;
+  max-width: 48ch;
+  color: var(--ink-dim);
+  font-size: 1.05rem;
+  line-height: 1.55;
+  font-weight: 500;
+}
+
+.panel {
+  margin-top: 1.75rem;
+  padding: 1.15rem 1.2rem 1.3rem;
+  border-radius: 28px;
+  background: var(--panel);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(18px);
+}
+
+.panel h2 {
+  margin: 0 0 0.85rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--ink-dim);
+}
+
+.stage {
+  position: relative;
+  height: min(70vh, 520px);
+  border-radius: 22px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background:
+    radial-gradient(ellipse 50% 40% at 50% 45%, rgba(77, 255, 193, 0.06), transparent 70%),
+    rgba(0, 0, 0, 0.22);
+  overflow: hidden;
+  touch-action: none;
+  cursor: grab;
+}
+
+.stage:active {
+  cursor: grabbing;
+}
+
+#gel {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hint {
+  position: absolute;
+  left: 50%;
+  bottom: 1rem;
+  transform: translateX(-50%);
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--ink-dim);
+  pointer-events: none;
+  letter-spacing: 0.04em;
+}
+
+.tune {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: 0.75rem 1rem;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--ink-dim);
+  font-size: 0.92rem;
+  font-weight: 700;
+}
+
+.tune-row {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  flex: 1;
+  min-width: 0;
+  justify-content: flex-end;
+}
+
+.tune input[type="range"] {
+  flex: 1;
+  min-width: 5rem;
+  max-width: 14rem;
+  accent-color: var(--mint);
+  cursor: pointer;
+}
+
+.tune input[type="number"] {
+  width: 5.25rem;
+  border: 0;
+  outline: 0;
+  border-radius: 10px;
+  padding: 0.4rem 0.55rem;
+  background: rgba(6, 36, 28, 0.45);
+  color: var(--ink);
+  font: inherit;
+  font-weight: 700;
+  text-align: right;
+}
+
+.tune--toggle {
+  cursor: pointer;
+}
+
+.tune--toggle input[type="checkbox"] {
+  width: 1.15rem;
+  height: 1.15rem;
+  accent-color: var(--mint);
+  cursor: pointer;
+}
+
+.tune-note {
+  margin: 0.55rem 0.15rem 0;
+  font-size: 0.8rem;
+  line-height: 1.45;
+  color: var(--ink-dim);
+  font-weight: 500;
+}
+
+.tune-note code {
+  font-size: 0.78em;
+  color: var(--mint);
+}

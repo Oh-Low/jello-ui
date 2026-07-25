@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gel button demos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=Nunito:wght@400;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="gel-button.css?v=8" />
+    <link rel="stylesheet" href="page-transition.css?v=1" />
+    <link rel="stylesheet" href="demos.css?v=5" />
+    <link rel="prefetch" href="hellokitty.html" />
+  </head>
+  <body>
+    <!--
+      Each section has TWO gels:
+        • Inside .demo-window → drives that pattern (nav / toggle / float / radial)
+        • In .demo-rail (right) → section navigation
+            pull UP   → next section (scroll down)
+            pull DOWN → previous section
+            pull RIGHT → Hello Kitty
+    -->
+    <div class="bg" aria-hidden="true"></div>
+
+    <p class="crumb">
+      <a href="hellokitty.html" data-jello-swipe="to-kitty">← Hello Kitty</a>
+      ·
+      <a href="lab.html">Slime Lab</a>
+      ·
+      <a href="gel-button.md">API</a>
+    </p>
+
+    <!-- ========== Intro ========== -->
+    <header class="section section--intro" id="top" data-section-index="0">
+      <div class="demo-window">
+        <p class="kicker">gel-button.js</p>
+        <h1>Use-case demos</h1>
+        <p class="lede">
+          Each pattern lives in this window with its own gel. The rail on the
+          right is only for moving between sections.
+        </p>
+        <ul class="howto">
+          <li><strong>Window gel</strong> → try the pattern (readouts update live)</li>
+          <li><strong>Rail gel · pull up</strong> → next section down the page</li>
+          <li><strong>Rail gel · pull down</strong> → previous section</li>
+          <li><strong>Rail gel · pull right</strong> → Hello Kitty</li>
+        </ul>
+      </div>
+      <aside class="demo-rail" aria-label="Section navigation">
+        <button
+          type="button"
+          class="gel-btn gel-btn--circle rail-nav"
+          id="rail-0"
+          data-section="0"
+          aria-label="Next"
+        >
+          <span class="gel-btn__label">Next</span>
+        </button>
+        <p class="rail-hint">Pull up → next</p>
+      </aside>
+    </header>
+
+    <!-- ========== 1. Navigation ========== -->
+    <section class="section" id="nav-demo" data-section-index="1">
+      <div class="demo-window">
+        <p class="kicker">Pattern 01</p>
+        <h2>Navigation</h2>
+        <p>
+          Stretch bands + directions choose a destination. Up is Inbox / Compose,
+          down is Archive / Trash, left is Search. Deeper stretch wins
+          (<code>triggerMode: "best"</code>).
+        </p>
+
+        <div class="demo-stage">
+          <button type="button" class="gel-btn gel-btn--rect" id="demo-nav" aria-label="Nav">
+            <span class="gel-btn__label">Nav</span>
+          </button>
+        </div>
+
+        <div class="readout" id="nav-readout">
+          <div class="readout-row">
+            <span class="readout-label">Live pull</span>
+            <code id="nav-live-pull">0 px</code>
+          </div>
+          <div class="readout-row">
+            <span class="readout-label">Direction</span>
+            <code id="nav-live-dir">—</code>
+          </div>
+          <div class="readout-row">
+            <span class="readout-label">Matching band</span>
+            <code id="nav-live-match">—</code>
+          </div>
+          <div class="readout-row readout-row--wide">
+            <span class="readout-label">Last activate</span>
+            <span id="nav-last" class="readout-rich">Release a band to navigate</span>
+          </div>
+        </div>
+
+        <div class="dest-row" id="nav-destinations" aria-label="Destinations">
+          <span class="dest" data-dest="inbox">Inbox</span>
+          <span class="dest" data-dest="compose">Compose</span>
+          <span class="dest" data-dest="archive">Archive</span>
+          <span class="dest" data-dest="trash">Trash</span>
+          <span class="dest" data-dest="search">Search</span>
+        </div>
+      </div>
+      <aside class="demo-rail" aria-label="Section navigation">
+        <button
+          type="button"
+          class="gel-btn gel-btn--circle rail-nav"
+          id="rail-1"
+          data-section="1"
+          aria-label="Next"
+        >
+          <span class="gel-btn__label">Next</span>
+        </button>
+        <p class="rail-hint">Pull up → next</p>
+      </aside>
+    </section>
+
+    <!-- ========== 2. Toggle ========== -->
+    <section class="section section--alt" id="toggle-demo" data-section-index="2">
+      <div class="demo-window">
+        <p class="kicker">Pattern 02</p>
+        <h2>Toggle</h2>
+        <p>
+          One trigger, any direction, minimum pull
+          <code>150px</code>. Release past the arm line to flip. The gel label and
+          color follow the boolean.
+        </p>
+
+        <div class="demo-stage">
+          <button type="button" class="gel-btn gel-btn--circle" id="demo-toggle" aria-label="Off">
+            <span class="gel-btn__label">Off</span>
+          </button>
+        </div>
+
+        <div class="toggle-stage" id="toggle-stage">
+          <div class="toggle-orb" aria-hidden="true"></div>
+          <p class="toggle-caption">Lamp is <strong id="toggle-state">OFF</strong></p>
+        </div>
+
+        <div class="meter" aria-hidden="true">
+          <div class="meter-fill" id="toggle-meter-fill"></div>
+          <span class="meter-mark" style="left: 100%">150</span>
+        </div>
+
+        <div class="readout">
+          <div class="readout-row">
+            <span class="readout-label">Live pull</span>
+            <code id="toggle-live-pull">0 px</code>
+          </div>
+          <div class="readout-row">
+            <span class="readout-label">Threshold</span>
+            <code id="toggle-armed">hold past 150 px</code>
+          </div>
+          <div class="readout-row">
+            <span class="readout-label">Flip count</span>
+            <code id="toggle-flips">0</code>
+          </div>
+          <div class="readout-row readout-row--wide">
+            <span class="readout-label">Last flip</span>
+            <span id="toggle-last" class="readout-rich">Not flipped yet</span>
+          </div>
+        </div>
+      </div>
+      <aside class="demo-rail" aria-label="Section navigation">
+        <button
+          type="button"
+          class="gel-btn gel-btn--circle rail-nav"
+          id="rail-2"
+          data-section="2"
+          aria-label="Next"
+        >
+          <span class="gel-btn__label">Next</span>
+        </button>
+        <p class="rail-hint">Pull up → next</p>
+      </aside>
+    </section>
+
+    <!-- ========== 3. Float ========== -->
+    <section class="section" id="float-demo" data-section-index="3">
+      <div class="demo-window">
+        <p class="kicker">Pattern 03</p>
+        <h2>Float by release point</h2>
+        <p>
+          Pull length maps to a continuous <code>0–100</code> setting. While you
+          drag, a chip floats at the tip. On release, the value commits. Gel labels
+          show coarse Low / Mid / High bands.
+        </p>
+
+        <div class="demo-stage">
+          <button type="button" class="gel-btn gel-btn--triangle" id="demo-float" aria-label="Set">
+            <span class="gel-btn__label">Set</span>
+          </button>
+        </div>
+
+        <div class="float-gauge" aria-live="polite">
+          <span class="float-gauge-value" id="float-gauge-value">42</span>
+          <span class="float-gauge-unit">committed</span>
+        </div>
+
+        <div class="bars">
+          <div class="bar-block">
+            <span class="bar-label">Live</span>
+            <div class="bar"><div class="bar-fill bar-fill--live" id="float-bar-fill"></div></div>
+            <code id="float-live">0.0</code>
+          </div>
+          <div class="bar-block">
+            <span class="bar-label">Committed</span>
+            <div class="bar"><div class="bar-fill" id="float-committed-fill"></div></div>
+            <code id="float-committed">42.0</code>
+          </div>
+        </div>
+
+        <div class="readout">
+          <div class="readout-row">
+            <span class="readout-label">Live pull</span>
+            <code id="float-live-pull">0 px</code>
+          </div>
+          <div class="readout-row">
+            <span class="readout-label">Direction</span>
+            <code id="float-live-dir">—</code>
+          </div>
+          <div class="readout-row readout-row--wide">
+            <span class="readout-label">Last commit</span>
+            <span id="float-last" class="readout-rich">Pull and release to set</span>
+          </div>
+        </div>
+      </div>
+      <aside class="demo-rail" aria-label="Section navigation">
+        <button
+          type="button"
+          class="gel-btn gel-btn--circle rail-nav"
+          id="rail-3"
+          data-section="3"
+          aria-label="Next"
+        >
+          <span class="gel-btn__label">Next</span>
+        </button>
+        <p class="rail-hint">Pull up → next</p>
+      </aside>
+    </section>
+
+    <!-- ========== 4. Radial menu ========== -->
+    <section class="section section--alt" id="radial-demo" data-section-index="4">
+      <div class="demo-window">
+        <p class="kicker">Pattern 04</p>
+        <h2>Radial menu</h2>
+        <p>
+          One gel, eight directions — a pie menu. Pull toward a wedge past
+          <code>140px</code>; <code>previewLabel</code> names the item while you
+          stretch. The ring highlights the live sector.
+        </p>
+
+        <div class="radial" id="radial-ring" aria-hidden="true">
+          <div class="demo-stage demo-stage--radial">
+            <button type="button" class="gel-btn gel-btn--circle" id="demo-radial" aria-label="Menu">
+              <span class="gel-btn__label">Menu</span>
+            </button>
+          </div>
+          <span class="radial-wedge" data-dir="up">Share</span>
+          <span class="radial-wedge" data-dir="up-right">Edit</span>
+          <span class="radial-wedge" data-dir="right">Copy</span>
+          <span class="radial-wedge" data-dir="down-right">Duplicate</span>
+          <span class="radial-wedge" data-dir="down">Delete</span>
+          <span class="radial-wedge" data-dir="down-left">Move</span>
+          <span class="radial-wedge" data-dir="left">Link</span>
+          <span class="radial-wedge" data-dir="up-left">Info</span>
+        </div>
+
+        <div class="readout">
+          <div class="readout-row">
+            <span class="readout-label">Live pull</span>
+            <code id="radial-live-pull">0 px</code>
+          </div>
+          <div class="readout-row">
+            <span class="readout-label">Sector</span>
+            <code id="radial-live-dir">—</code>
+          </div>
+          <div class="readout-row">
+            <span class="readout-label">Hover item</span>
+            <code id="radial-live-item">—</code>
+          </div>
+          <div class="readout-row readout-row--wide">
+            <span class="readout-label">Last pick</span>
+            <span id="radial-last" class="readout-rich">Pull a direction to choose</span>
+          </div>
+        </div>
+      </div>
+      <aside class="demo-rail" aria-label="Section navigation">
+        <button
+          type="button"
+          class="gel-btn gel-btn--circle rail-nav"
+          id="rail-4"
+          data-section="4"
+          aria-label="Top"
+        >
+          <span class="gel-btn__label">Top</span>
+        </button>
+        <p class="rail-hint">Pull up → top</p>
+      </aside>
+    </section>
+
+    <div class="float-chip" id="float-chip" aria-hidden="true">0.0</div>
+
+    <footer class="footer">
+      <p>
+        Window gels drive patterns · rail gels move the page.
+        <a href="gel-button.md">API</a>
+        ·
+        <a href="lab.html">Slime Lab</a>
+      </p>
+    </footer>
+
+    <script src="page-transition.js?v=2"></script>
+    <script src="gel-button.js?v=9"></script>
+    <script src="demos.js?v=5"></script>
+  </body>
+</html>

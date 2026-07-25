@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Slime Lab</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="gel-button.css" />
+    <link rel="stylesheet" href="lab.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true"></div>
+
+    <main class="page">
+      <header class="hero">
+        <p class="crumb">
+          <a href="index.html">← Main demo</a>
+          ·
+          <a href="lab-keep.html">Kept snapshot</a>
+          ·
+          <a href="hellokitty.html">Hello Kitty fan page</a>
+        </p>
+        <h1>Slime Lab</h1>
+        <p class="lede">
+          Three bulks — rectangle, triangle, circle — via
+          <code>slimeButton()</code>. Pull each tip out and release past 200px
+          to unlock GOO, UI, and RULES.
+        </p>
+      </header>
+
+      <section class="panel">
+        <h2>Playground</h2>
+        <div class="stage" id="stage">
+          <div class="gel-row" id="gel-row">
+            <button
+              type="button"
+              class="gel-btn gel-btn--rect"
+              id="gel-btn-0"
+              aria-label="GOO gel"
+            ></button>
+            <button
+              type="button"
+              class="gel-btn gel-btn--triangle"
+              id="gel-btn-1"
+              aria-label="UI gel"
+            ></button>
+            <button
+              type="button"
+              class="gel-btn gel-btn--circle"
+              id="gel-btn-2"
+              aria-label="RULES gel"
+            ></button>
+          </div>
+          <div class="triggers" aria-live="polite">
+            <p class="trigger trigger--rainbow" id="trigger-0" data-label="GOO" hidden>
+              GOO
+            </p>
+            <p class="trigger trigger--rainbow" id="trigger-1" data-label="UI" hidden>
+              UI
+            </p>
+            <p class="trigger trigger--rainbow" id="trigger-2" data-label="RULES" hidden>
+              RULES
+            </p>
+          </div>
+          <p class="hint">Release a gel past 200px to unlock</p>
+        </div>
+        <label class="tune">
+          <span>Waist min at (px)</span>
+          <span class="tune-row">
+            <input
+              id="waist-min-at"
+              type="number"
+              min="1"
+              step="1"
+              value="500"
+              inputmode="numeric"
+            />
+          </span>
+        </label>
+        <p class="tune-note">
+          Drag distance in CSS pixels over which the waist lerps from the bulk
+          span along the side normals down to 13px.
+        </p>
+
+        <h3 class="subhead">Lighting</h3>
+        <label class="tune">
+          <span>Opacity</span>
+          <span class="tune-row">
+            <input id="lit-alpha" type="range" min="0.05" max="1" step="0.01" value="0.62" />
+            <output id="lit-alpha-val" for="lit-alpha">0.62</output>
+          </span>
+        </label>
+        <label class="tune">
+          <span>Blur radius</span>
+          <span class="tune-row">
+            <input id="lit-blur" type="range" min="1" max="28" step="0.5" value="26.5" />
+            <output id="lit-blur-val" for="lit-blur">26.5</output>
+          </span>
+        </label>
+        <label class="tune">
+          <span>Normal strength</span>
+          <span class="tune-row">
+            <input id="lit-normal" type="range" min="2" max="40" step="0.5" value="16" />
+            <output id="lit-normal-val" for="lit-normal">16</output>
+          </span>
+        </label>
+        <label class="tune">
+          <span>Spec sharpness</span>
+          <span class="tune-row">
+            <input id="lit-spec" type="range" min="8" max="320" step="1" value="41" />
+            <output id="lit-spec-val" for="lit-spec">41</output>
+          </span>
+        </label>
+        <label class="tune">
+          <span>Spec intensity</span>
+          <span class="tune-row">
+            <input id="lit-spec-amt" type="range" min="0" max="2" step="0.05" value="1.65" />
+            <output id="lit-spec-amt-val" for="lit-spec-amt">1.65</output>
+          </span>
+        </label>
+        <label class="tune">
+          <span>Rim</span>
+          <span class="tune-row">
+            <input id="lit-rim" type="range" min="0" max="1" step="0.05" value="1" />
+            <output id="lit-rim-val" for="lit-rim">1.00</output>
+          </span>
+        </label>
+        <label class="tune">
+          <span>Gloss streak</span>
+          <span class="tune-row">
+            <input id="lit-gloss" type="range" min="0" max="1" step="0.05" value="0.3" />
+            <output id="lit-gloss-val" for="lit-gloss">0.30</output>
+          </span>
+        </label>
+      </section>
+    </main>
+
+    <script src="gel-button.js?v=5"></script>
+    <script src="lab.js?v=2"></script>
+  </body>
+</html>

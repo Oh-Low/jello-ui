@@ -1,0 +1,90 @@
+/* =============================================================================
+   Cross-document slide: Hello Kitty ↔ demos
+   Include on both pages. Requires page-transition.js for direction types.
+   ============================================================================= */
+
+@view-transition {
+  navigation: auto;
+}
+
+/* Keep the root snapshot full-bleed; disable default crossfade mix. */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.45s;
+  animation-timing-function: cubic-bezier(0.22, 0.9, 0.3, 1);
+  animation-fill-mode: both;
+  mix-blend-mode: normal;
+  height: 100%;
+  overflow: clip;
+}
+
+/* Don’t fade through empty/white — both layers stay opaque while sliding. */
+::view-transition-group(root) {
+  animation-duration: 0.45s;
+}
+
+html:active-view-transition-type(slide-left)::view-transition-old(root) {
+  animation-name: jello-slide-out-left;
+}
+html:active-view-transition-type(slide-left)::view-transition-new(root) {
+  animation-name: jello-slide-in-from-right;
+}
+
+html:active-view-transition-type(slide-right)::view-transition-old(root) {
+  animation-name: jello-slide-out-right;
+}
+html:active-view-transition-type(slide-right)::view-transition-new(root) {
+  animation-name: jello-slide-in-from-left;
+}
+
+@keyframes jello-slide-out-left {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+@keyframes jello-slide-in-from-right {
+  from {
+    transform: translateX(100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+@keyframes jello-slide-out-right {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(100%);
+  }
+}
+
+@keyframes jello-slide-in-from-left {
+  from {
+    transform: translateX(-100%);
+  }
+  to {
+    transform: translateX(0);
+  }
+}
+
+/* ---- Fallback (no View Transition API): short enter only ---- */
+html.is-fallback-enter-from-right body {
+  transform: translateX(100%);
+}
+html.is-fallback-enter-from-left body {
+  transform: translateX(-100%);
+}
+html.is-fallback-enter-from-right body,
+html.is-fallback-enter-from-left body {
+  transition: none;
+}
+html.is-fallback-enter-settle body {
+  transform: translateX(0);
+  transition: transform 0.4s cubic-bezier(0.22, 0.9, 0.3, 1);
+}

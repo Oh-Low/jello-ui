@@ -1,0 +1,98 @@
+/* Host hit-targets for gel buttons. Visual goo lives on .gel-layer. */
+
+.gel-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 40;
+}
+
+/* Floating labels when labelAboveGel: true (above the gel canvas). */
+.gel-label-layer {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 60;
+  overflow: hidden;
+}
+
+.gel-btn {
+  --gel-w: 136px;
+  --gel-h: 112px;
+  --gel-color: #4dffc1;
+
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--gel-w);
+  height: var(--gel-h);
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: var(--gel-color);
+  font: inherit;
+  cursor: grab;
+  touch-action: none;
+  -webkit-tap-highlight-color: transparent;
+  appearance: none;
+  z-index: 1;
+}
+
+.gel-btn:active {
+  cursor: grabbing;
+}
+
+.gel-btn:focus-visible {
+  outline: 2px solid var(--gel-color);
+  outline-offset: 6px;
+}
+
+.gel-btn--rect {
+  --gel-w: 136px;
+  --gel-h: 112px;
+}
+
+.gel-btn--triangle {
+  --gel-w: 152px;
+  --gel-h: 152px;
+}
+
+.gel-btn--circle {
+  --gel-w: 136px;
+  --gel-h: 136px;
+}
+
+.gel-btn__label {
+  position: relative;
+  z-index: 1;
+  pointer-events: none;
+  font-weight: 800;
+  letter-spacing: 0.06em;
+  font-size: 0.95rem;
+  text-transform: uppercase;
+  opacity: 0.92;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.35);
+}
+
+/* In-host label hidden; floater paints above gel. */
+.gel-btn__label--ghost {
+  visibility: hidden;
+}
+
+.gel-btn__label--float {
+  position: absolute;
+  left: 0;
+  top: 0;
+  margin: 0;
+  opacity: 1;
+  text-shadow: none;
+  white-space: nowrap;
+  will-change: transform;
+}
